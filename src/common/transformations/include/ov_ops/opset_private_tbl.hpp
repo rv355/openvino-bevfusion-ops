@@ -10,3 +10,8 @@
 _OPENVINO_OP_REG(AUGRUCell, ov::op::internal)
 _OPENVINO_OP_REG(AUGRUSequence, ov::op::internal)
 _OPENVINO_OP_REG(RMS, ov::op::internal)
+_OPENVINO_OP_REG(BEVPoolV2, ov::op::internal)
+_OPENVINO_OP_REG(BEVPoolV2Precompute, ov::op::internal)
+_OPENVINO_OP_REG(BEVPool, ov::op::internal)
+_OPENVINO_OP_REG(VoxelizeScatter, ov::op::internal)
+_OPENVINO_OP_REG(VoxelizeMean, ov::op::internal)

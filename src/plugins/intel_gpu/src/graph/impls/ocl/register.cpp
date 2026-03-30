@@ -84,6 +84,10 @@ void register_implementations() {
     REGISTER_OCL(STFT);
     REGISTER_OCL(ISTFT);
     REGISTER_OCL(sparse_fill_empty_rows);
+    REGISTER_OCL(bev_pool_v2);
+    REGISTER_OCL(bev_pool);
+    REGISTER_OCL(voxelize_scatter);
+    REGISTER_OCL(voxelize_mean);
 }
 
 }  // namespace ocl

@@ -1,0 +1,24 @@
+// Copyright (C) 2024-2026 Intel Corporation
+// SPDX-License-Identifier: Apache-2.0
+//
+
+#pragma once
+
+#include "kernel_selector.h"
+
+namespace kernel_selector {
+
+class bev_pool_kernel_selector : public kernel_selector_base {
+public:
+    static bev_pool_kernel_selector& Instance() {
+        static bev_pool_kernel_selector instance_;
+        return instance_;
+    }
+
+    bev_pool_kernel_selector();
+    virtual ~bev_pool_kernel_selector() {}
+
+    KernelsData GetBestKernels(const Params& params) const override;
+};
+
+}  // namespace kernel_selector

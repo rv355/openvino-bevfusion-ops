@@ -64,6 +64,10 @@
 #include "intel_gpu/primitives/eye.hpp"
 #include "intel_gpu/primitives/unique.hpp"
 #include "intel_gpu/primitives/kv_cache.hpp"
+#include "intel_gpu/primitives/bev_pool_v2.hpp"
+#include "intel_gpu/primitives/bev_pool.hpp"
+#include "intel_gpu/primitives/voxelize_scatter.hpp"
+#include "intel_gpu/primitives/voxelize_mean.hpp"
 
 namespace cldnn {
 namespace ocl {
@@ -154,6 +158,10 @@ REGISTER_OCL(search_sorted);
 REGISTER_OCL(STFT);
 REGISTER_OCL(ISTFT);
 REGISTER_OCL(sparse_fill_empty_rows);
+REGISTER_OCL(bev_pool_v2);
+REGISTER_OCL(bev_pool);
+REGISTER_OCL(voxelize_scatter);
+REGISTER_OCL(voxelize_mean);
 
 #undef REGISTER_OCL
 

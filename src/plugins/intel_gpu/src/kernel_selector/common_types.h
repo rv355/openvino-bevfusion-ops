@@ -111,7 +111,11 @@ enum class KernelType {
     STFT,
     ISTFT,
     COL2IM,
-    LORA
+    LORA,
+    BEV_POOL_V2,
+    BEV_POOL,
+    VOXELIZE_SCATTER,
+    VOXELIZE_MEAN
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

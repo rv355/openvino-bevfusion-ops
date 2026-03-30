@@ -316,3 +316,9 @@ REGISTER_FACTORY(internal, LoraSubgraphFused);
 REGISTER_FACTORY(internal, VLSDPA);
 REGISTER_FACTORY(internal, MOE3GemmFusedCompressed);
 REGISTER_FACTORY(internal, MOECompressed);
+
+// BEVFusion ops
+REGISTER_FACTORY(internal, BEVPoolV2);
+REGISTER_FACTORY(internal, BEVPool);
+REGISTER_FACTORY(internal, VoxelizeScatter);
+REGISTER_FACTORY(internal, VoxelizeMean);

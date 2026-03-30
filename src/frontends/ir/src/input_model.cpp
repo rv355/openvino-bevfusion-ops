@@ -19,6 +19,15 @@
 #include "openvino/xml_util/xml_deserialize_util.hpp"
 #include "utils.hpp"
 
+// Internal ops for ie_internal_opset deserialization
+#include "ov_ops/augru_cell.hpp"
+#include "ov_ops/augru_sequence.hpp"
+#include "ov_ops/rms.hpp"
+#include "ov_ops/bev_pool_v2.hpp"
+#include "ov_ops/bev_pool_v2_precompute.hpp"
+#include "ov_ops/bev_pool.hpp"
+#include "ov_ops/voxelize.hpp"
+
 namespace {
 void parse_pre_process(pugi::xml_node& root,
                        std::shared_ptr<ov::AlignedBuffer> weights,
@@ -243,6 +252,13 @@ private:
         for (const auto& it : ov::get_available_opsets()) {
             m_opsets[it.first] = it.second();
         }
+
+        // Register ie_internal_opset so internal ops can be loaded from IR.
+        ov::OpSet internal_opset("ie_internal_opset");
+#define _OPENVINO_OP_REG(NAME, NAMESPACE) internal_opset.insert<NAMESPACE::NAME>();
+#include "ov_ops/opset_private_tbl.hpp"
+#undef _OPENVINO_OP_REG
+        m_opsets["ie_internal_opset"] = internal_opset;
     }
 };
 
