@@ -88,6 +88,7 @@ void register_implementations() {
     REGISTER_OCL(bev_pool);
     REGISTER_OCL(voxelize_scatter);
     REGISTER_OCL(voxelize_mean);
+    REGISTER_OCL(sparse_encoder);
 }
 
 }  // namespace ocl

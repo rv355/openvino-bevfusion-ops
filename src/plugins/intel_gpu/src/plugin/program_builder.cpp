@@ -34,6 +34,9 @@
 
 namespace ov::intel_gpu {
 
+// Forward declarations for BEVFusion native op factory registrations
+void __register_SparseEncoder_internal();
+
 const cldnn::primitive_id ProgramBuilder::m_preProcessTag("_cldnn_input_preprocess");
 const cldnn::primitive_id ProgramBuilder::m_preCustomLayerTag("_cldnn_custom_preprocess");
 const cldnn::primitive_id ProgramBuilder::m_postCustomLayerTag("_cldnn_custom_postprocess");
@@ -70,6 +73,13 @@ ProgramBuilder::ProgramBuilder(std::shared_ptr<ov::Model> model, cldnn::engine& 
     , m_task_executor(task_executor)
     , m_compilation_context(compilation_context)
     , m_is_inner_program(is_inner_program) {
+    // Register BEVFusion native op factories (once)
+    static bool bevfusion_factories_registered = false;
+    if (!bevfusion_factories_registered) {
+        __register_SparseEncoder_internal();
+        bevfusion_factories_registered = true;
+    }
+
     if (m_task_executor == nullptr)
         m_task_executor = cldnn::program::make_task_executor(m_config);
 

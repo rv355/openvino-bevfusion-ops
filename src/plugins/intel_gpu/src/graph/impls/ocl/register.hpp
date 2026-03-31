@@ -68,6 +68,7 @@
 #include "intel_gpu/primitives/bev_pool.hpp"
 #include "intel_gpu/primitives/voxelize_scatter.hpp"
 #include "intel_gpu/primitives/voxelize_mean.hpp"
+#include "intel_gpu/primitives/sparse_encoder.hpp"
 
 namespace cldnn {
 namespace ocl {
@@ -162,6 +163,7 @@ REGISTER_OCL(bev_pool_v2);
 REGISTER_OCL(bev_pool);
 REGISTER_OCL(voxelize_scatter);
 REGISTER_OCL(voxelize_mean);
+REGISTER_OCL(sparse_encoder);
 
 #undef REGISTER_OCL
 

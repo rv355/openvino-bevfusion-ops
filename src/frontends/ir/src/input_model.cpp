@@ -27,6 +27,7 @@
 #include "ov_ops/bev_pool_v2_precompute.hpp"
 #include "ov_ops/bev_pool.hpp"
 #include "ov_ops/voxelize.hpp"
+#include "ov_ops/sparse_encoder.hpp"
 
 namespace {
 void parse_pre_process(pugi::xml_node& root,
